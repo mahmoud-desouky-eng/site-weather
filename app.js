@@ -244,8 +244,9 @@
   function bestWindow(d) {
     const h = d.hourly, cur = d.current.time, curKey = cur.slice(0, 10), curHour = Number(cur.slice(11, 13));
     const key = curHour >= 15 ? dayKeyAdd(curKey, 1) : curKey;
+    const first = key === curKey ? Math.max(6, curHour + 1) : 6;
     let best = null;
-    for (let s = 6; s <= 15; s++) {
+    for (let s = first; s <= 15; s++) {
       const i = hourlyIndexAt(d, key, s);
       if (i < 0) continue;
       let mr = 0, mw = 0, mg = 0, mt = -99;
