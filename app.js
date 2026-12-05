@@ -286,8 +286,9 @@
     const v = verdictFor(wi);
     const w = wmo(wi.code, wi.isDay);
     const bw = bestWindow(d);
-    const bwLine = bw ? '<div class="window">أحسن نافذة للعمل النهارده: <b>' + hLabel(bw.from) + ' – ' + hLabel(bw.to) + '</b>' +
-      ' · مطر ' + Math.round(bw.rain) + '% · رياح ' + Math.round(bw.wind) + ' كم/س' + (bw.key !== d.current.time.slice(0, 10) ? ' (بكره)' : '') + '</div>' : '';
+    const bwDay = bw ? (bw.key === d.current.time.slice(0, 10) ? 'النهارده' : 'بكره') : '';
+    const bwLine = bw ? '<div class="window">أحسن نافذة للعمل ' + bwDay + ': <b>' + hLabel(bw.from) + ' – ' + hLabel(bw.to) + '</b>' +
+      ' · مطر ' + Math.round(bw.rain) + '% · رياح ' + Math.round(bw.wind) + ' كم/س</div>' : '';
     return '<section class="card work">' +
       '<div class="h3">' + ico('clock') + ' بداية يوم العمل <span class="sp">' + (wi.isTomorrow ? 'بكره' : 'النهارده') + '</span></div>' +
       '<div class="line"><div class="wtime">' + hLabel(wi.hour) + '</div>' +
